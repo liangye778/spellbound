@@ -1,0 +1,112 @@
+/* SPELLBOUND — Words Are Weapons. Single stylesheet, system fonts only. */
+:root {
+  --bg: #14101f; --panel: #221b38; --panel2: #2c2347;
+  --ink: #f5efe0; --muted: #b7aed6; --gold: #f2c94c;
+  --green: #5ad68f; --red: #e5534b; --blue: #6ec1ff; --purple: #b388ff;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; min-height: 100%; background: var(--bg); }
+body {
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  color: var(--ink);
+  background: radial-gradient(900px 500px at 50% -10%, #2c2347 0%, var(--bg) 60%);
+}
+#app { max-width: 1180px; margin: 0 auto; padding: 18px 22px 28px; min-height: 100vh; }
+#status { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+button { font-family: inherit; cursor: pointer; }
+button:disabled { opacity: .45; cursor: not-allowed; }
+
+/* ---------- title ---------- */
+.title-screen { text-align: center; padding-top: 26px; }
+.kicker { letter-spacing: .28em; font-size: 15px; color: var(--gold); font-weight: 700; }
+.gametitle { font-size: 96px; line-height: 1; margin: 10px 0 6px; letter-spacing: .04em; }
+.gametitle span { color: var(--purple); }
+.tagline { font-size: 24px; margin: 0 0 26px; color: var(--ink); }
+.howto { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; max-width: 860px; margin: 0 auto 26px; text-align: left; }
+.how { display: flex; gap: 12px; align-items: flex-start; background: var(--panel); border: 1px solid #3a2f5e; border-radius: 12px; padding: 14px 16px; font-size: 18px; line-height: 1.4; }
+.how-num { flex: 0 0 34px; height: 34px; border-radius: 50%; background: var(--gold); color: #241d33; font-weight: 800; display: grid; place-items: center; font-size: 19px; }
+.bigbtn { background: var(--gold); color: #241d33; border: 0; border-radius: 14px; font-size: 26px; font-weight: 800; padding: 16px 42px; box-shadow: 0 6px 0 #a8851f; }
+.bigbtn:active { transform: translateY(4px); box-shadow: 0 2px 0 #a8851f; }
+.controls { color: var(--muted); font-size: 16px; margin: 22px 0 6px; }
+.bestline { font-size: 17px; margin: 6px 0; }
+.fineprint { color: var(--muted); font-size: 14px; }
+
+/* ---------- play ---------- */
+.topbar { display: flex; align-items: center; gap: 16px; padding: 6px 2px 14px; }
+.top-left { font-size: 22px; font-weight: 800; }
+.floor { color: var(--gold); font-size: 18px; margin-left: 8px; }
+.top-stats { margin-left: auto; font-size: 18px; color: var(--muted); }
+.top-stats b { color: var(--ink); }
+.iconbtn { background: var(--panel); color: var(--ink); border: 1px solid #3a2f5e; border-radius: 10px; font-size: 20px; padding: 6px 12px; }
+.arena { display: grid; grid-template-columns: 380px 1fr; gap: 18px; align-items: start; }
+.monster-card { position: relative; background: linear-gradient(180deg, var(--panel2), var(--panel)); border: 2px solid #4a3a7a; border-radius: 18px; padding: 22px; text-align: center; }
+.monster-card.boss { border-color: var(--red); box-shadow: 0 0 34px rgba(229, 83, 75, .35); }
+.monster-emoji { font-size: 110px; line-height: 1.1; }
+.monster-name { font-size: 34px; font-weight: 800; }
+.monster-title { color: var(--gold); font-size: 16px; margin: 2px 0 8px; }
+.monster-blurb { color: var(--muted); font-style: italic; font-size: 16px; margin: 4px 0 14px; }
+.hpbar { position: relative; height: 26px; background: #171226; border-radius: 13px; overflow: hidden; margin: 8px 0; }
+.hpfill { height: 100%; border-radius: 13px; transition: width .35s; }
+.hptext { position: absolute; inset: 0; display: grid; place-items: center; font-size: 14px; font-weight: 700; }
+.weak { background: #3a2a12; border: 1px solid var(--gold); border-radius: 10px; padding: 10px; font-size: 17px; margin: 12px 0 8px; }
+.weak b { color: var(--gold); font-size: 22px; }
+.monster-atk { color: var(--muted); font-size: 15px; }
+.dmgfloat { position: absolute; top: 8px; right: 18px; font-size: 40px; font-weight: 800; color: var(--red); animation: floatup 1s ease-out; }
+@keyframes floatup { from { transform: translateY(8px); opacity: 0; } 30% { opacity: 1; } to { transform: translateY(-14px); opacity: 0; } }
+.player-side { background: var(--panel); border: 1px solid #3a2f5e; border-radius: 18px; padding: 18px 20px; }
+.you-row { display: flex; align-items: center; gap: 14px; }
+.you { font-size: 20px; font-weight: 800; white-space: nowrap; }
+.you-hp { flex: 1; }
+.wordbar { min-height: 64px; margin: 14px 0 8px; background: #171226; border: 2px solid #3a2f5e; border-radius: 12px; display: flex; align-items: center; justify-content: center; gap: 14px; padding: 8px 14px; }
+.wordbar.valid { border-color: var(--green); }
+.wordbar.invalid { border-color: var(--red); }
+.word { font-size: 40px; font-weight: 800; letter-spacing: .14em; }
+.word .ghost { color: #5c5478; font-size: 26px; letter-spacing: .08em; }
+.wordpts { color: var(--green); font-size: 20px; font-weight: 700; white-space: nowrap; }
+.preview { min-height: 26px; text-align: center; font-size: 17px; color: var(--muted); }
+.preview.valid { color: var(--green); }
+.preview.invalid { color: var(--red); }
+.hand { display: flex; gap: 10px; justify-content: center; margin: 14px 0; flex-wrap: wrap; }
+.tile { width: 72px; height: 78px; border-radius: 12px; border: 0; background: var(--ink); color: #241d33; box-shadow: 0 4px 0 #b9b09a; position: relative; }
+.tile:active { transform: translateY(3px); box-shadow: 0 1px 0 #b9b09a; }
+.tile.used { opacity: .25; transform: translateY(3px); box-shadow: none; }
+.tile.gold { background: var(--gold); }
+.tile.wild { background: var(--purple); color: #fff; }
+.tletter { display: block; font-size: 36px; font-weight: 800; line-height: 1; }
+.tpoints { position: absolute; right: 7px; bottom: 5px; font-size: 13px; font-weight: 700; color: #6d6484; }
+.tile.gold .tpoints { color: #6b5312; }
+.tile.wild .tpoints { color: #e8dcff; }
+.actions { display: flex; gap: 10px; justify-content: center; margin: 6px 0 12px; }
+.castbtn { background: var(--green); color: #10241a; border: 0; border-radius: 12px; font-size: 22px; font-weight: 800; padding: 12px 30px; box-shadow: 0 4px 0 #2c7a4e; }
+.ghostbtn { background: transparent; color: var(--ink); border: 1px solid #4a3a7a; border-radius: 12px; font-size: 18px; padding: 12px 18px; }
+.potions { display: flex; gap: 10px; justify-content: center; }
+.potion { background: var(--panel2); color: var(--ink); border: 1px solid #4a3a7a; border-radius: 10px; font-size: 16px; padding: 9px 14px; }
+.potion span { color: var(--muted); font-size: 13px; }
+.message { text-align: center; font-size: 18px; margin: 14px 0 6px; min-height: 26px; }
+.log { color: var(--muted); font-size: 14px; text-align: center; line-height: 1.5; }
+
+/* ---------- loot & end ---------- */
+.loot-screen, .end-screen { text-align: center; padding-top: 30px; }
+.loot-title, .end-title { font-size: 54px; margin: 6px 0; }
+.loot-sub, .end-sub { font-size: 21px; color: var(--muted); margin: 4px 0 26px; }
+.loot-sub b { color: var(--ink); }
+.loot-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; max-width: 960px; margin: 0 auto; }
+.loot-card { background: var(--panel); border: 2px solid #4a3a7a; border-radius: 16px; color: var(--ink); padding: 24px 18px; }
+.loot-card:hover { border-color: var(--gold); transform: translateY(-3px); }
+.loot-emoji { font-size: 64px; }
+.loot-name { font-size: 24px; font-weight: 800; margin: 10px 0 6px; }
+.loot-text { font-size: 17px; color: var(--muted); line-height: 1.45; }
+.loot-hint { margin-top: 26px; color: var(--muted); font-size: 16px; }
+.end-emoji { font-size: 90px; }
+.stats { display: flex; gap: 14px; justify-content: center; margin: 8px 0 20px; flex-wrap: wrap; }
+.stat { background: var(--panel); border: 1px solid #3a2f5e; border-radius: 14px; padding: 16px 26px; min-width: 130px; }
+.stat-num { font-size: 40px; font-weight: 800; color: var(--gold); }
+.stat-label { font-size: 13px; letter-spacing: .14em; color: var(--muted); margin-top: 2px; }
+@media (max-width: 860px) {
+  .gametitle { font-size: 60px; }
+  .arena { grid-template-columns: 1fr; }
+  .howto { grid-template-columns: 1fr; }
+  .loot-cards { grid-template-columns: 1fr; }
+  .tile { width: 56px; height: 62px; }
+  .tletter { font-size: 28px; }
+}
